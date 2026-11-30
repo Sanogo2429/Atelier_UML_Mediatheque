@@ -1,0 +1,57 @@
+@startuml
+title TP 5 - Emprunter un document au comptoir
+skinparam dpi 130
+skinparam shadowing false
+skinparam activity {
+  BackgroundColor #F3FAFC
+  BorderColor #0B1B3B
+  ArrowColor #0B1B3B
+  DiamondBackgroundColor #FFF6E5
+  DiamondBorderColor #0B1B3B
+}
+skinparam swimlaneBorderColor #0B1B3B
+
+|Adhérent|
+|Bibliothécaire|
+|Système|
+
+|Adhérent|
+start
+:Présenter sa carte et l'exemplaire;
+|Bibliothécaire|
+:Scanner la carte;
+|Système|
+:Vérifier les pénalités (R6);
+if (Pénalité impayée ?) then ([oui])
+  :Afficher le refus\n« pénalité impayée »;
+  stop
+else ([non])
+endif
+:Compter les emprunts en cours (R2);
+if (Quota atteint ?) then ([oui])
+  :Afficher le refus\n« quota atteint »;
+  stop
+else ([non])
+endif
+|Bibliothécaire|
+:Scanner l'exemplaire;
+|Système|
+:Vérifier l'état de l'exemplaire (TP 4);
+if (Exemplaire empruntable\npar cet adhérent ?) then ([non])
+  :Afficher le refus\n« exemplaire non empruntable »;
+  stop
+else ([oui])
+endif
+if (Exemplaire mis de côté\npour cet adhérent ?) then ([oui])
+  :Honorer la réservation;
+else ([non])
+endif
+:Créer l'emprunt;
+:Calculer la date de retour prévue (R3);
+:Passer l'exemplaire à l'état Emprunte;
+|Bibliothécaire|
+:Remettre l'exemplaire et\nannoncer la date de retour;
+|Adhérent|
+:Repartir avec l'exemplaire;
+stop
+@enduml
