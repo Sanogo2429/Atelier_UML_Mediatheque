@@ -1,0 +1,66 @@
+@startuml
+title TP 1 - Cas d'utilisation de la médiathèque
+left to right direction
+skinparam dpi 130
+skinparam shadowing false
+skinparam nodesep 45
+skinparam ranksep 90
+skinparam usecase {
+  BackgroundColor #F3FAFC
+  BorderColor #0B1B3B
+  ArrowColor #0B1B3B
+}
+skinparam actor {
+  BackgroundColor #00A3B4
+  BorderColor #0B1B3B
+}
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor #0B1B3B
+}
+
+actor "Adhérent" as A
+actor "Adhérent premium" as AP
+actor "Bibliothécaire" as B
+actor "Horloge" as H <<système>>
+
+rectangle "Médiathèque en ligne" {
+  usecase "Rechercher un document" as RECH
+  usecase "Réserver un document" as RESA
+  usecase "Annuler une réservation" as ANN
+  usecase "Emprunter un document" as EMP
+  usecase "Rendre un document" as REN
+  usecase "Régler une pénalité" as PAY
+  usecase "Retirer un exemplaire abîmé" as RET
+  usecase "Gérer le catalogue" as CAT
+  usecase "Suivre les retards" as SUIVI
+  usecase "S'authentifier" as AUTH
+}
+
+AP -|> A
+A -- RECH
+A -- RESA
+A -- ANN
+A -- EMP
+A -- REN
+A -- PAY
+
+EMP --- B
+REN --- B
+PAY --- B
+RET --- B
+CAT --- B
+SUIVI --- H
+
+RESA ..> AUTH : <<include>>
+ANN ..> AUTH : <<include>>
+' norank : cette flèche ne change pas la place des cas
+CAT .[norank].> AUTH : <<include>>
+
+' Les $e (espaces) et $g placent le texte à droite ou à gauche de la flèche
+!$e = "<U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0>"
+!$g = "<U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0>"
+RECH <. RESA : $e<<extend>>\n$e[aucun exemplaire\n$e disponible]
+REN <. PAY : $e<<extend>>\n$e[retour en retard]
+CAT <. RET : <<extend>>$g\n[exemplaire abîmé]$g
+@enduml

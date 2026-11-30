@@ -1,0 +1,30 @@
+@startuml
+title TP 2 (complément) - Classes techniques utilisées par le TP 6
+skinparam dpi 130
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #F3FAFC
+  HeaderBackgroundColor #E3F4F8
+  BorderColor #0B1B3B
+  ArrowColor #0B1B3B
+}
+hide empty members
+
+class IHM {
+  + scannerExemplaire(codeBarres : String) : void
+  + afficherTicket(ticket : String) : void
+}
+
+class ServiceEmprunt {
+  + retournerExemplaire(codeBarres : String) : String
+  - trouverEmpruntEnCours(codeBarres : String) : Emprunt
+  - genererTicket(e : Emprunt) : String
+}
+
+class Emprunt
+note right of Emprunt : Classe métier détaillée\ndans diagramme.puml
+
+IHM ..> ServiceEmprunt : utilise
+ServiceEmprunt ..> Emprunt : utilise
+@enduml
