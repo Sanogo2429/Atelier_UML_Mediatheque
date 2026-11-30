@@ -1,0 +1,52 @@
+@startuml
+title TP 6 - Rendre un document en retard (séquence)
+skinparam dpi 130
+skinparam shadowing false
+skinparam sequence {
+  ParticipantBackgroundColor #F3FAFC
+  ParticipantBorderColor #0B1B3B
+  LifeLineBorderColor #0B1B3B
+  LifeLineBackgroundColor #E3F4F8
+  ArrowColor #0B1B3B
+  ActorBackgroundColor #00A3B4
+  ActorBorderColor #0B1B3B
+  GroupBorderColor #00A3B4
+}
+hide footbox
+
+actor "Bibliothécaire" as B
+participant ":IHM" as IHM
+participant ":ServiceEmprunt" as S
+participant "e : Emprunt" as E
+participant "p : Penalite" as P
+participant "ex : Exemplaire" as X
+
+B -> IHM ++ : scannerExemplaire(codeBarres)
+IHM -> S ++ : retournerExemplaire(codeBarres)
+S -> S ++ : trouverEmpruntEnCours(codeBarres)
+return e
+S -> E ++ : getJoursRetard(dateDuJour)
+return nbJours
+
+opt nbJours > 0
+  S -> E ++ : creerPenalite(dateDuJour)
+  E -> E ++ : calculerPenalite(dateDuJour)
+  return montant
+  create P
+  E -> P : <<create>> Penalite(montant)
+  return p
+end
+
+S -> E ++ : enregistrerRetour(dateDuJour)
+note right of E : dateRetourEffective = dateDuJour
+E -> X ++ : rendre()
+note right of X : etat = Disponible
+return
+return
+S -> S ++ : genererTicket(e)
+return ticket
+return ticket
+IHM -> IHM ++ : afficherTicket(ticket)
+return
+return ticket affiché
+@enduml
