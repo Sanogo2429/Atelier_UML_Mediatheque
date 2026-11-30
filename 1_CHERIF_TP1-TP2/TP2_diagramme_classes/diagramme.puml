@@ -1,0 +1,121 @@
+@startuml
+title TP 2 - Diagramme de classes de la médiathèque
+skinparam dpi 130
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam nodesep 70
+skinparam ranksep 70
+skinparam class {
+  BackgroundColor #F3FAFC
+  HeaderBackgroundColor #E3F4F8
+  BorderColor #0B1B3B
+  ArrowColor #0B1B3B
+}
+hide empty members
+
+abstract class Document {
+  - titre : String
+  - annee : int
+  + {abstract} getDureeEmprunt() : int
+  + estReservable() : boolean
+}
+
+class Livre {
+  - auteur : String
+  - nbPages : int
+  + getDureeEmprunt() : int
+}
+
+class Dvd {
+  - dureeMinutes : int
+  + getDureeEmprunt() : int
+}
+
+class Exemplaire {
+  - codeBarres : String
+  - etat : EtatExemplaire
+  - abime : boolean
+  + ajoutAuCatalogue() : void
+  + reserver(r : Reservation) : void
+  + annuler() : void
+  + emprunter() : void
+  + rendre() : void
+  + dateDepassee() : void
+  + declarerPerdu() : void
+  + signalerAbime() : void
+  + retirer() : void
+}
+
+enum EtatExemplaire {
+  Disponible
+  Reserve
+  Emprunte
+  EnRetard
+  Perdu
+  Retire
+}
+
+class Adherent {
+  - numero : int
+  - nom : String
+  - prenom : String
+  - email : String
+  + getQuotaMax() : int
+  + getNbEmpruntsEnCours() : int
+  + aPenaliteImpayee() : boolean
+  + peutEmprunter() : boolean
+  + reserver(d : Document) : Reservation
+}
+
+class AdherentPremium {
+  + getQuotaMax() : int
+}
+
+class Emprunt {
+  - dateEmprunt : Date
+  - dateRetourPrevue : Date
+  - dateRetourEffective : Date
+  + {static} RETARD_MAX_JOURS : int = 60
+  + calculerDateRetourPrevue() : Date
+  + estEnCours() : boolean
+  + getJoursRetard(date : Date) : int
+  + calculerPenalite(date : Date) : float
+  + creerPenalite(date : Date) : Penalite
+  + enregistrerRetour(date : Date) : void
+}
+
+class Reservation {
+  - dateReservation : Date
+  - active : boolean
+  + estEnAttente() : boolean
+  + annuler() : void
+  + honorer() : void
+}
+
+class Penalite {
+  - montant : float
+  - payee : boolean
+  + {static} TARIF_PAR_JOUR : float = 0.50
+  + Penalite(montant : float)
+  + payer() : void
+}
+
+Adherent <|-- AdherentPremium
+Document <|-- Livre
+Document <|-- Dvd
+
+Adherent "1" -- "0..*" Emprunt : effectue >
+Adherent "1" -- "0..*" Reservation : fait >
+Emprunt "0..*" -- "1" Exemplaire : porte sur >
+Emprunt "1" -- "0..1" Penalite : génère >
+Reservation "0..*" -- "1" Document : concerne >
+Reservation "0..*" -- "0..1" Exemplaire : met de côté >
+Document "1" *-- "1..*" Exemplaire : est composé de >
+Exemplaire ..> EtatExemplaire
+
+note left of Adherent
+  R2 : 5 emprunts <b>en cours</b> maximum
+  (10 pour AdherentPremium).
+  R6 : aucune pénalité impayée.
+end note
+@enduml
