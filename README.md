@@ -18,7 +18,10 @@ EPSI · Bachelor · UMLE519 – Modélisation des données & UML
 2_ABDOULAYE_TP3-TP4/    TP3_diagramme_objets, TP4_etats_transitions
 3_SANOGO_TP5-TP6/       TP5_diagramme_activites, TP6_sequence_communication
 4_ENSEMBLE/             les PNG finaux de tous les TP
+5_RENDU/                explication détaillée des diagrammes (PDF pour le professeur)
 ```
+
+L'explication détaillée de chaque diagramme, organisée par membre, est dans [5_RENDU/Atelier_UML_Mediatheque_Explication_CHERIF_ABDOULAYE_SANOGO.pdf](5_RENDU/Atelier_UML_Mediatheque_Explication_CHERIF_ABDOULAYE_SANOGO.pdf).
 
 Chaque diagramme existe en source PlantUML (`.puml`) et en image (`.png`).
 
