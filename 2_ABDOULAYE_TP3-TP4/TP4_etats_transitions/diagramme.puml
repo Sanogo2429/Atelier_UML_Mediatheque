@@ -1,0 +1,33 @@
+@startuml
+title TP 4 - Cycle de vie d'un exemplaire
+skinparam dpi 130
+skinparam shadowing false
+skinparam nodesep 90
+skinparam ranksep 75
+skinparam state {
+  BackgroundColor #F3FAFC
+  BorderColor #0B1B3B
+  ArrowColor #0B1B3B
+}
+hide empty description
+
+state Disponible
+state Reserve
+state Emprunte
+state EnRetard
+state Perdu
+state Retire
+
+[*] --> Disponible : ajoutAuCatalogue
+Disponible --> Reserve : reserver\n[réservation en attente]
+Reserve -up-> Disponible : annuler
+Disponible --> Emprunte : emprunter\n[quota non atteint et\naucune pénalité impayée]
+Reserve --> Emprunte : emprunter\n[réservataire et quota non atteint\net aucune pénalité impayée]\n/ honorer()
+Emprunte -up-> Disponible : rendre
+Emprunte --> EnRetard : dateDepassee
+EnRetard -up-> Disponible : rendre\n/ creerPenalite()
+EnRetard --> Perdu : retard > 60 jours\n/ creerPenalite()
+Disponible --> Retire : retirer [abîmé]
+Perdu --> [*]
+Retire --> [*]
+@enduml

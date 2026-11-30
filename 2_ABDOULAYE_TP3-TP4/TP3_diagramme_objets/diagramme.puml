@@ -1,0 +1,56 @@
+@startuml
+title TP 3 - Les emprunts de Sara Benali le 05/11/2026
+skinparam dpi 130
+skinparam shadowing false
+skinparam nodesep 80
+skinparam object {
+  BackgroundColor #FFF6E5
+  BorderColor #0B1B3B
+  ArrowColor #0B1B3B
+}
+
+object "<u>sara : Adherent</u>" as sara {
+  numero = 2045
+  nom = "Benali"
+  prenom = "Sara"
+}
+
+object "<u>e1 : Emprunt</u>" as e1 {
+  dateEmprunt = 02/11/2026
+  dateRetourPrevue = 23/11/2026
+  dateRetourEffective = null
+}
+
+object "<u>e2 : Emprunt</u>" as e2 {
+  dateEmprunt = 20/10/2026
+  dateRetourPrevue = 27/10/2026
+  dateRetourEffective = null
+}
+
+object "<u>ex1 : Exemplaire</u>" as ex1 {
+  codeBarres = "LIV-0012"
+  etat = Emprunte
+}
+
+object "<u>ex2 : Exemplaire</u>" as ex2 {
+  codeBarres = "DVD-0087"
+  etat = EnRetard
+}
+
+object "<u>dune : Livre</u>" as dune {
+  titre = "Dune"
+  annee = 1965
+}
+
+object "<u>matrix : Dvd</u>" as matrix {
+  titre = "Matrix"
+  dureeMinutes = 136
+}
+
+sara -- e1 : effectue >
+sara -- e2 : effectue >
+e1 -- ex1 : porte sur >
+e2 -- ex2 : porte sur >
+ex1 --* dune : est composé de <
+ex2 --* matrix : est composé de <
+@enduml
